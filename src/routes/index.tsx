@@ -1,26 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/landing/Nav";
+import { Hero } from "@/components/landing/Hero";
+import { ProblemSolution } from "@/components/landing/ProblemSolution";
+import { Features } from "@/components/landing/Features";
+import { Mockups } from "@/components/landing/Mockups";
+import { Differentials } from "@/components/landing/Differentials";
+import { Audience } from "@/components/landing/Audience";
+import { TechStack } from "@/components/landing/TechStack";
+import { Footer } from "@/components/landing/Footer";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "DailyQuest — Sua rotina virou jogo" },
+      {
+        name: "description",
+        content:
+          "DailyQuest transforma hábitos diários em quests com XP, moedas, streaks e ranking entre amigos. Projeto acadêmico de Programação Mobile do UNASP.",
+      },
+      { property: "og:title", content: "DailyQuest — Sua rotina virou jogo" },
+      {
+        property: "og:description",
+        content:
+          "Um desafio por dia, XP, moedas e ranking com os amigos. Vire rotina, vire jogo.",
+      },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <main id="top" className="relative">
+      <Nav />
+      <Hero />
+      <section id="features"><Features /></section>
+      <ProblemSolution />
+      <Mockups />
+      <Differentials />
+      <Audience />
+      <section id="stack"><TechStack /></section>
+      <Footer />
+    </main>
+  );
 }
